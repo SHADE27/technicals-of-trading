@@ -5,80 +5,67 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
 
 type Props = CollectionEntry<'blog'>['data'];
 
 const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 ---
 
-<html lang="en">
+<!doctype html>
+<html lang="en-GB">
 	<head>
-		<BaseHead title={title} description={description} />
-		<style>
-			main {
-				width: calc(100% - 2em);
-				max-width: 100%;
-				margin: 0;
-			}
-			.hero-image {
-				width: 100%;
-			}
-			.hero-image img {
-				display: block;
-				margin: 0 auto;
-				border-radius: 12px;
-				box-shadow: var(--box-shadow);
-			}
-			.prose {
-				width: 720px;
-				max-width: calc(100% - 2em);
-				margin: auto;
-				padding: 1em;
-				color: rgb(var(--gray-dark));
-			}
-			.title {
-				margin-bottom: 1em;
-				padding: 1em 0;
-				text-align: center;
-				line-height: 1;
-			}
-			.title h1 {
-				margin: 0 0 0.5em 0;
-			}
-			.date {
-				margin-bottom: 0.5em;
-				color: rgb(var(--gray));
-			}
-			.last-updated-on {
-				font-style: italic;
-			}
-		</style>
+		<BaseHead title={`${title} | ${SITE_TITLE}`} description={description} image={heroImage?.src} />
 	</head>
-
 	<body>
 		<Header />
-		<main>
+		<main class="wrap">
 			<article>
-				<div class="hero-image">
-					{heroImage && <Image width={1020} height={510} src={heroImage} alt="" />}
-				</div>
+				<header>
+					<h1>{title}</h1>
+					<p class="standfirst">{description}</p>
+					<p class="date">
+						<FormattedDate date={pubDate} />
+						{updatedDate && <span>, updated <FormattedDate date={updatedDate} /></span>}
+					</p>
+				</header>
+				{heroImage && <Image width={1020} src={heroImage} alt="" />}
 				<div class="prose">
-					<div class="title">
-						<div class="date">
-							<FormattedDate date={pubDate} />
-							{updatedDate && (
-								<div class="last-updated-on">
-									Last updated on <FormattedDate date={updatedDate} />
-								</div>
-							)}
-						</div>
-						<h1>{title}</h1>
-						<hr />
-					</div>
 					<slot />
 				</div>
+				<p class="back"><a href="/blog">All posts</a></p>
 			</article>
 		</main>
 		<Footer />
 	</body>
 </html>
+<style>
+	article {
+		max-width: 46rem;
+		margin-inline: auto;
+	}
+	article > header {
+		padding-block: clamp(2.5rem, 6vw, 4.5rem) 1.5rem;
+		margin-bottom: 2.25rem;
+		border-bottom: 2px solid var(--ink);
+	}
+	h1 {
+		font-size: clamp(2rem, 4.6vw, 3rem);
+	}
+	.standfirst {
+		margin: 1.1rem 0 0.9rem;
+		font-size: 1.3rem;
+		line-height: 1.45;
+		color: var(--muted);
+	}
+	.date {
+		margin: 0;
+		font-family: var(--sans);
+		font-size: 0.95rem;
+		color: var(--muted);
+	}
+	.back {
+		margin-top: 3rem;
+		font-family: var(--sans);
+	}
+</style>
