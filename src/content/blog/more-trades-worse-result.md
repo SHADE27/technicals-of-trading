@@ -4,6 +4,8 @@ description: "Nearly twice the trades, smaller losses before costs, and a worse 
 pubDate: "Jan 1 2027"
 ---
 
+*The backtests in this post were run in April 2026.*
+
 My backtest was rejecting 76% of its own signals. That felt like too many, so I loosened the filter.
 
 The trades got better before costs. The final return got worse.
