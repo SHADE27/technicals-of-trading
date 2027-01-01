@@ -197,3 +197,29 @@ img {
 		padding-left: 0.7em;
 	}
 }
+
+/* Charts inside posts */
+.chart { margin: 2.2em 0; font-family: var(--sans); }
+.chart p { margin: 0 0 0.6em; }
+.chart .chart-title { font-size: 1.125rem; font-weight: 700; line-height: 1.3; }
+.chart .keys { display: flex; flex-wrap: wrap; gap: 0.3em 1.4em; font-size: 0.95rem; line-height: 1.4; }
+.chart .key::before { content: ''; display: inline-block; width: 0.8em; height: 0.8em; margin-right: 0.45em; background: #007a4d; }
+.chart .key.b::before { background: #c47f00; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; font-variant-numeric: tabular-nums; }
+.chart svg.narrow { display: none; }
+.chart text { fill: var(--muted); font-size: 14px; }
+.chart text.val { fill: var(--ink); font-weight: 650; }
+.chart .grid { stroke: var(--rule); }
+.chart .axis { stroke: var(--muted); }
+.chart path.a, .chart .dot.a { fill: #007a4d; }
+.chart path.b, .chart .dot.b { fill: #c47f00; }
+.chart .dot { stroke: var(--paper); stroke-width: 2; }
+.chart path.line, .chart path.needle { fill: none; stroke-width: 1.5; stroke-linejoin: round; }
+.chart path.needle.thick { stroke-width: 2.5; }
+.chart path.line.a, .chart path.needle.a { stroke: #007a4d; }
+.chart path.needle.b { stroke: #c47f00; }
+.chart figcaption { margin-top: 0.6em; font-size: 0.95rem; line-height: 1.45; color: var(--muted); }
+@media (max-width: 600px) {
+	.chart svg.wide { display: none; }
+	.chart svg.narrow { display: block; }
+}
