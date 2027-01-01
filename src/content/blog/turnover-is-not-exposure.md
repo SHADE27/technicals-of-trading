@@ -4,8 +4,6 @@ description: "My backtest said it was 153% invested while most of the money sat 
 pubDate: "Jan 1 2027"
 ---
 
-*I ran this backtest in April 2026 and found the bug in July 2026.*
-
 My oil model returned 10.40%. Buying crude and holding it returned 23.23%. On that comparison, the model lost by 12.83 percentage points.
 
 But the model kept most of its money in cash, so comparing it with a fully invested portfolio isn't fair. I added a line to the backtest that adjusts for this. It printed:
